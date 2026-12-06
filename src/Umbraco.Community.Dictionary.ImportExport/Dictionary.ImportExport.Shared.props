@@ -1,0 +1,87 @@
+<Project>
+
+  <!--
+    Shared definition for the package projects that build this component:
+
+      Umbraco.Community.Dictionary.ImportExport.v17\...v17.csproj  -> Umbraco 17 (net10.0)
+      Umbraco.Community.Dictionary.ImportExport.v18\...v18.csproj  -> Umbraco 18 (net10.0)
+
+    This directory (Umbraco.Community.Dictionary.ImportExport) is NOT a project. It is the single
+    home for the shared C# sources and the Vite/Lit client. The wrapper projects compile these
+    files and produce the same assembly name and PackageId; only the Umbraco.Cms.Api.Management
+    range differs. The sources are identical across majors - there are no #if directives.
+
+    Add new source files to this directory; every variant picks them up automatically.
+    The client is built once (npm run build in Client) into wwwroot\ here and shipped in both.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework Condition="'$(TargetFramework)' == ''">net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <StaticWebAssetBasePath>/</StaticWebAssetBasePath>
+    <RootNamespace>Umbraco.Community.Dictionary.ImportExport</RootNamespace>
+    <AssemblyName>Umbraco.Community.Dictionary.ImportExport</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DictionaryImportExportSharedDir>$(MSBuildThisFileDirectory)</DictionaryImportExportSharedDir>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Product>Umbraco.Community.Dictionary.ImportExport</Product>
+    <PackageId>Umbraco.Community.Dictionary.ImportExport</PackageId>
+    <Title>Dictionary Import/Export</Title>
+    <Description>Adds a dashboard to the Umbraco Translation section to export every dictionary item to CSV and import an edited CSV back, with dry run, optional delete and live progress.</Description>
+    <PackageTags>umbraco;umbraco-marketplace;dictionary;translation;csv;import;export;localisation</PackageTags>
+    <Authors>Justin Neville</Authors>
+    <Company>Nevitech IT Solutions Ltd</Company>
+    <Copyright>$([System.DateTime]::UtcNow.ToString(`yyyy`)) © Justin Neville</Copyright>
+    <PackageProjectUrl>https://github.com/justin-nevitech/Umbraco.Community.Dictionary.ImportExport</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/justin-nevitech/Umbraco.Community.Dictionary.ImportExport</RepositoryUrl>
+    <PackageReadmeFile>README_nuget.md</PackageReadmeFile>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageIcon>icon.png</PackageIcon>
+  </PropertyGroup>
+
+  <!-- Shared C# sources. Client and build output are excluded. -->
+  <ItemGroup>
+    <Compile Include="$(DictionaryImportExportSharedDir)**\*.cs"
+             Exclude="$(DictionaryImportExportSharedDir)bin\**\*.cs;$(DictionaryImportExportSharedDir)obj\**\*.cs;$(DictionaryImportExportSharedDir)Client\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CsvHelper" Version="[34.0.0, 35.0.0)" />
+  </ItemGroup>
+
+  <!--
+    Client build output from the shared folder, served as static web assets. The linked items define
+    the assets (and what gets packed). In development, though, ASP.NET serves a project's assets from
+    its own wwwroot folder, so the target below mirrors the shared output there (git-ignored). The
+    default Content glob over that copy is removed so the assets aren't defined twice.
+  -->
+  <ItemGroup>
+    <Content Remove="wwwroot\**" />
+    <Content Include="$(DictionaryImportExportSharedDir)wwwroot\**"
+             Link="wwwroot\%(RecursiveDir)%(Filename)%(Extension)"
+             Pack="false" />
+    <None Include="$(DictionaryImportExportSharedDir)Client\public\umbraco-package.json" Link="Client\umbraco-package.json" Pack="false" />
+    <None Include="$(DictionaryImportExportSharedDir)README.txt" Link="README.txt" Pack="false" />
+  </ItemGroup>
+
+  <Target Name="MirrorDictionaryImportExportClientAssets" BeforeTargets="ResolveProjectStaticWebAssets">
+    <ItemGroup>
+      <_DictionaryImportExportClientAsset Include="$(DictionaryImportExportSharedDir)wwwroot\**" />
+    </ItemGroup>
+    <RemoveDir Directories="$(MSBuildProjectDirectory)\wwwroot" />
+    <Copy SourceFiles="@(_DictionaryImportExportClientAsset)"
+          DestinationFiles="@(_DictionaryImportExportClientAsset->'$(MSBuildProjectDirectory)\wwwroot\%(RecursiveDir)%(Filename)%(Extension)')" />
+  </Target>
+
+  <!-- Packaged docs. -->
+  <ItemGroup>
+    <None Include="$(DictionaryImportExportSharedDir)..\..\docs\README_nuget.md" Pack="true" PackagePath="\" />
+    <None Include="$(DictionaryImportExportSharedDir)..\..\docs\icon.png" Pack="true" PackagePath="\" />
+    <None Include="$(DictionaryImportExportSharedDir)..\..\LICENSE" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>

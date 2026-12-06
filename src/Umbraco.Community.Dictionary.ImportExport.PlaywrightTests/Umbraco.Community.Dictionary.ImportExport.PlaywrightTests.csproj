@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Browser tests for the dashboard, run against a test site (TestSite.v17 or TestSite.v18).
+    Pick the site with DICTIONARY_TEST_SITE=v17|v18 (default v17). The fixture starts the site with
+    dotnet run if it isn't already responding, and stops it afterwards if it started it.
+    Browsers: pwsh bin/Debug/net10.0/playwright.ps1 install chromium
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>Umbraco.Community.Dictionary.ImportExport.PlaywrightTests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.*" />
+    <PackageReference Include="Microsoft.Playwright" Version="1.65.0" />
+    <PackageReference Include="xunit" Version="2.*" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.*">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+</Project>

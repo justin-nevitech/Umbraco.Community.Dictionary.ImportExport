@@ -1,0 +1,70 @@
+﻿de-DE,Key,fr-FR,Parent,en-US
+Konto,Account,Compte,,Account
+Anmelden,Account.Login,Connexion,Account,Log in
+Anmelden,Account.Login.Button,Se connecter,Account.Login,Log in
+Passwort vergessen?,Account.Login.Forgot,Mot de passe oublié ?,Account.Login,Forgotten your password?
+Willkommen zurück,Account.Login.Title,Bon retour,Account.Login,Welcome back
+Registrieren,Account.Register,S'inscrire,Account,Register
+Konto erstellen,Account.Register.Button,Créer un compte,Account.Register,Create account
+Ein Konto erstellen,Account.Register.Title,Créer un compte,Account.Register,Create an account
+von,Article.By,par,,by
+am,Article.On,le,,on
+Veröffentlicht,Article.Posted,Publié,,Posted
+Alle Beiträge anzeigen,ArticleList.ViewAll,Voir tous les articles,,View all posts
+Weiterlesen,Author.ReadMore,Lire la suite,,Read More
+E-Mail-Adresse,ContactForm.Email,Adresse e-mail,,Email Address
+Nachricht,ContactForm.Message,Message,,Message
+Name,ContactForm.Name,Nom,,Name
+Senden,ContactForm.Send,Envoyer,,Send
+Clean Starter Kit,Footer.CopyrightStatement,Clean Starter Kit,,Clean Starter Kit
+Urheberrecht,Footer.CopyrightTitle,Droits d'auteur,,Copyright
+Formulare,Forms,Formulaires,,Forms
+Validierung,Forms.Validation,Validation,Forms,Validation
+Geben Sie eine gültige E-Mail-Adresse ein,Forms.Validation.Email,Saisissez une adresse e-mail valide,Forms.Validation,Enter a valid email address
+Verwenden Sie höchstens {0} Zeichen,Forms.Validation.MaxLength,Utilisez {0} caractères maximum,Forms.Validation,Use {0} characters or fewer
+Dieses Feld ist erforderlich,Forms.Validation.Required,Ce champ est obligatoire,Forms.Validation,This field is required
+Menü,Navigation.MenuTitle,Menu,,Menu
+Clean Starter Kit,Navigation.SiteName,Clean Starter Kit,,Clean Starter Kit
+Neuigkeiten,News,Actualités,,News
+Archiv,News.Archive,Archives,News,Archive
+Neueste Nachrichten,News.Latest,Dernières nouvelles,News,Latest news
+Weiter,Paging.Next,Suivant,,Next
+von,Paging.Of,sur,,of
+Seite,Paging.Page,Page,,Page
+Zurück,Paging.Previous,Préc.,,Prev
+Suchen...,Search.Placeholder,Rechercher...,,Search...
+<p>Wir haben <strong>{0}</strong> Ergebnisse für <strong>{1}</strong> gefunden</p>,Search.Results,<p>Nous avons trouvé <strong>{0}</strong> résultats pour <strong>{1}</strong></p>,,<p>We found <strong>{0}</strong> results when searching for <strong>{1}</strong></p>
+Suchen,Search.SearchButton,Rechercher,,Search
+Shop,Shop,Boutique,,Shop
+Warenkorb,Shop.Cart,Panier,Shop,Cart
+Zur Kasse,Shop.Cart.Checkout,Commander,Shop.Cart,Checkout
+Ihr Warenkorb ist leer.,Shop.Cart.Empty,Votre panier est vide.,Shop.Cart,Your cart is empty.
+Gesamt: {0},Shop.Cart.Total,Total : {0},Shop.Cart,Total: {0}
+Produkt,Shop.Product,Produit,Shop,Product
+In den Warenkorb,Shop.Product.AddToBasket,Ajouter au panier,Shop.Product,Add to basket
+Nicht vorrätig,Shop.Product.OutOfStock,En rupture de stock,Shop.Product,Out of stock
+Testwerte,Test,Valeurs de test,,Test values
+"Größe, Übung, Straße",Test.Accents,Crème brûlée à la française,Test,Café crème brûlée
+"Hallo, Welt",Test.Comma,"Bonjour, le monde",Test,"Hello, world"
+🎉 Partyzeit 🚀,Test.Emoji,🎉 C'est la fête 🚀,Test,🎉 Party time 🚀
+,Test.Empty,,Test,
+,Test.EnglishOnly,,Test,Only in English
+=SUMME(A1:A2),Test.Formula,=SOMME(A1:A2),Test,=SUM(A1:A2)
+,Test.FrenchOnly,Seulement en français,Test,
+<strong>Fett</strong> &amp; <em>kursiv</em>,Test.Html,<strong>Gras</strong> &amp; <em>italique</em>,Test,<strong>Bold</strong> &amp; <em>italic</em>
+"  eingerückt",Test.LeadingSpace,"  indenté",Test,"  indented"
+"Zeile eins
+Zeile zwei
+Zeile drei",Test.MultiLine,"Ligne un
+Ligne deux
+Ligne trois",Test,"Line one
+Line two
+Line three"
+"Er sagte:
+""Hallo, du""",Test.MultiLineQuoted,"Il a dit :
+« Bonjour, toi »",Test,"He said:
+""Hello, there"""
+"Sie sagte ""hallo""",Test.Quotes,"Elle a dit ""salut""",Test,"She said ""hi"""
+eins; zwei; drei,Test.Semicolon,un ; deux ; trois,Test,one; two; three
+"nachgestellt ",Test.TrailingSpace,"à la fin ",Test,"trailing "
+"Ελληνικά, 日本語, עברית",Test.Unicode,"Ελληνικά, 日本語, עברית",Test,"Ελληνικά, 日本語, עברית"

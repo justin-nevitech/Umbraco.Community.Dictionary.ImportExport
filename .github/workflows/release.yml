@@ -1,0 +1,69 @@
+name: Release Package
+
+# Starts when a correctly formatted version tag is pushed.
+# Packaging is version-aligned: the package major tracks the Umbraco major, so the
+# project to pack is selected from the tag's leading major number:
+#   tag 17.0.0      -> Umbraco.Community.Dictionary.ImportExport.v17  (Umbraco [17,18), net10.0)
+#   tag 18.0.0      -> Umbraco.Community.Dictionary.ImportExport.v18  (Umbraco [18,19), net10.0)
+# Both variants build the same sources and the same back-office client, and publish under one PackageId.
+# Both stable (1.2.3) and prerelease (1.2.3-rc1) tags are supported.
+# The Playwright tests need a running test site and are not part of the release gate.
+
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+      - '[0-9]+.[0-9]+.[0-9]+-*'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: src/Umbraco.Community.Dictionary.ImportExport/Client/package-lock.json
+
+      - name: Select package project from tag major
+        id: project
+        run: |
+          major="${GITHUB_REF_NAME%%.*}"
+          case "$major" in
+            17|18)
+              path="src/Umbraco.Community.Dictionary.ImportExport.v$major/Umbraco.Community.Dictionary.ImportExport.v$major.csproj"
+              tests="src/Umbraco.Community.Dictionary.ImportExport.Tests.v$major/Umbraco.Community.Dictionary.ImportExport.Tests.v$major.csproj" ;;
+            *)  echo "::error::Tag major '$major' has no matching package project (expected 17 or 18)." && exit 1 ;;
+          esac
+          echo "major=$major" >> "$GITHUB_OUTPUT"
+          echo "path=$path"   >> "$GITHUB_OUTPUT"
+          echo "tests=$tests" >> "$GITHUB_OUTPUT"
+
+      # The client is built once and shipped in every variant (its output is not committed).
+      - name: Build back-office client
+        working-directory: src/Umbraco.Community.Dictionary.ImportExport/Client
+        run: npm ci && npm run build
+
+      # Gate the release on the suite for the major being published, so a broken tag cannot
+      # reach NuGet. The test project references the same package project that is packed below.
+      - name: Test
+        run: dotnet test ${{steps.project.outputs.tests}} -c Release
+
+      - name: Build & Pack
+        run: dotnet pack ${{steps.project.outputs.path}} -c Release /p:Version=${{github.ref_name}} -o ${{github.workspace}}/artifacts
+
+      - name: Check the client is in the package
+        run: unzip -l ${{github.workspace}}/artifacts/*.nupkg | grep -q "staticwebassets/App_Plugins/UmbracoCommunityDictionaryImportExport/umbraco-package.json"
+
+      - name: Push to NuGet
+        run: dotnet nuget push "${{github.workspace}}/artifacts/*.nupkg" -k ${{secrets.NUGET_API_KEY}} -s https://api.nuget.org/v3/index.json

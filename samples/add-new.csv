@@ -1,0 +1,74 @@
+﻿Key,Parent,en-US,de-DE,fr-FR
+Account,,Account,Konto,Compte
+Account.Login,Account,Log in,Anmelden,Connexion
+Account.Login.Button,Account.Login,Log in,Anmelden,Se connecter
+Account.Login.Forgot,Account.Login,Forgotten your password?,Passwort vergessen?,Mot de passe oublié ?
+Account.Login.Title,Account.Login,Welcome back,Willkommen zurück,Bon retour
+Account.Register,Account,Register,Registrieren,S'inscrire
+Account.Register.Button,Account.Register,Create account,Konto erstellen,Créer un compte
+Account.Register.Title,Account.Register,Create an account,Ein Konto erstellen,Créer un compte
+Article.By,,by,von,par
+Article.On,,on,am,le
+Article.Posted,,Posted,Veröffentlicht,Publié
+ArticleList.ViewAll,,View all posts,Alle Beiträge anzeigen,Voir tous les articles
+Author.ReadMore,,Read More,Weiterlesen,Lire la suite
+ContactForm.Email,,Email Address,E-Mail-Adresse,Adresse e-mail
+ContactForm.Message,,Message,Nachricht,Message
+ContactForm.Name,,Name,Name,Nom
+ContactForm.Send,,Send,Senden,Envoyer
+Footer.CopyrightStatement,,Clean Starter Kit,Clean Starter Kit,Clean Starter Kit
+Footer.CopyrightTitle,,Copyright,Urheberrecht,Droits d'auteur
+Forms,,Forms,Formulare,Formulaires
+Forms.Validation,Forms,Validation,Validierung,Validation
+Forms.Validation.Email,Forms.Validation,Enter a valid email address,Geben Sie eine gültige E-Mail-Adresse ein,Saisissez une adresse e-mail valide
+Forms.Validation.MaxLength,Forms.Validation,Use {0} characters or fewer,Verwenden Sie höchstens {0} Zeichen,Utilisez {0} caractères maximum
+Forms.Validation.Required,Forms.Validation,This field is required,Dieses Feld ist erforderlich,Ce champ est obligatoire
+Navigation.MenuTitle,,Menu,Menü,Menu
+Navigation.SiteName,,Clean Starter Kit,Clean Starter Kit,Clean Starter Kit
+News,,News,Neuigkeiten,Actualités
+News.Archive,News,Archive,Archiv,Archives
+News.Latest,News,Latest news,Neueste Nachrichten,Dernières nouvelles
+Paging.Next,,Next,Weiter,Suivant
+Paging.Of,,of,von,sur
+Paging.Page,,Page,Seite,Page
+Paging.Previous,,Prev,Zurück,Préc.
+Search.Placeholder,,Search...,Suchen...,Rechercher...
+Search.Results,,<p>We found <strong>{0}</strong> results when searching for <strong>{1}</strong></p>,<p>Wir haben <strong>{0}</strong> Ergebnisse für <strong>{1}</strong> gefunden</p>,<p>Nous avons trouvé <strong>{0}</strong> résultats pour <strong>{1}</strong></p>
+Search.SearchButton,,Search,Suchen,Rechercher
+Shop,,Shop,Shop,Boutique
+Shop.Cart,Shop,Cart,Warenkorb,Panier
+Shop.Cart.Checkout,Shop.Cart,Checkout,Zur Kasse,Commander
+Shop.Cart.Empty,Shop.Cart,Your cart is empty.,Ihr Warenkorb ist leer.,Votre panier est vide.
+Shop.Cart.Total,Shop.Cart,Total: {0},Gesamt: {0},Total : {0}
+Shop.Product,Shop,Product,Produkt,Produit
+Shop.Product.AddToBasket,Shop.Product,Add to basket,In den Warenkorb,Ajouter au panier
+Shop.Product.OutOfStock,Shop.Product,Out of stock,Nicht vorrätig,En rupture de stock
+Test,,Test values,Testwerte,Valeurs de test
+Test.Accents,Test,Café crème brûlée,"Größe, Übung, Straße",Crème brûlée à la française
+Test.Comma,Test,"Hello, world","Hallo, Welt","Bonjour, le monde"
+Test.Emoji,Test,🎉 Party time 🚀,🎉 Partyzeit 🚀,🎉 C'est la fête 🚀
+Test.Empty,Test,,,
+Test.EnglishOnly,Test,Only in English,,
+Test.Formula,Test,=SUM(A1:A2),=SUMME(A1:A2),=SOMME(A1:A2)
+Test.FrenchOnly,Test,,,Seulement en français
+Test.Html,Test,<strong>Bold</strong> &amp; <em>italic</em>,<strong>Fett</strong> &amp; <em>kursiv</em>,<strong>Gras</strong> &amp; <em>italique</em>
+Test.LeadingSpace,Test,"  indented","  eingerückt","  indenté"
+Test.MultiLine,Test,"Line one
+Line two
+Line three","Zeile eins
+Zeile zwei
+Zeile drei","Ligne un
+Ligne deux
+Ligne trois"
+Test.MultiLineQuoted,Test,"He said:
+""Hello, there""","Er sagte:
+""Hallo, du""","Il a dit :
+« Bonjour, toi »"
+Test.Quotes,Test,"She said ""hi""","Sie sagte ""hallo""","Elle a dit ""salut"""
+Test.Semicolon,Test,one; two; three,eins; zwei; drei,un ; deux ; trois
+Test.TrailingSpace,Test,"trailing ","nachgestellt ","à la fin "
+Test.Unicode,Test,"Ελληνικά, 日本語, עברית","Ελληνικά, 日本語, עברית","Ελληνικά, 日本語, עברית"
+Blog.Post.Comments,Blog.Post,Comments,Kommentare,Commentaires
+Blog.Post,Blog,Post,Beitrag,Article
+Blog,,Blog,Blog,Blog
+Shop.Cart.Coupon,Shop.Cart,Coupon code,Gutscheincode,Code promo

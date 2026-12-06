@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Runs the shared test suite against the Umbraco 17 variant of the package.
+    Owns no sources of its own - see ..\Umbraco.Community.Dictionary.ImportExport.Tests.
+  -->
+
+  <PropertyGroup>
+    <!-- Set before the import so it wins over the shared default. -->
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <Import Project="..\Umbraco.Community.Dictionary.ImportExport.Tests\Dictionary.ImportExport.Tests.Shared.props" />
+
+  <PropertyGroup>
+    <AssemblyName>Umbraco.Community.Dictionary.ImportExport.Tests.v17</AssemblyName>
+    <RootNamespace>Umbraco.Community.Dictionary.ImportExport.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Umbraco.Community.Dictionary.ImportExport.v17\Umbraco.Community.Dictionary.ImportExport.v17.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://marketplace.umbraco.com/umbraco-marketplace-schema.json",
+  "AuthorDetails": {
+    "Name": "Justin Neville",
+    "ImageUrl": "https://github.com/justin-nevitech.png",
+    "Url": "https://www.nevitech.co.uk"
+  },
+  "Category": "Translations",
+  "Description": "Adds an Import / Export dashboard to the Translation section: download every dictionary item as CSV, edit the translations in a spreadsheet, and upload the file again to add, update, move and optionally delete dictionary items, with a dry run, live progress and a full results report.",
+  "DocumentationUrl": "https://github.com/justin-nevitech/Umbraco.Community.Dictionary.ImportExport#readme",
+  "LicenseTypes": [
+    "Free"
+  ],
+  "IssueTrackerUrl": "https://github.com/justin-nevitech/Umbraco.Community.Dictionary.ImportExport/issues",
+  "PackageType": "Package",
+  "Tags": [
+    "Dictionary",
+    "Translation",
+    "CSV",
+    "Import",
+    "Export",
+    "Localisation"
+  ],
+  "Title": "Dictionary Import/Export",
+  "Screenshots": [
+    {
+      "ImageUrl": "https://raw.githubusercontent.com/justin-nevitech/Umbraco.Community.Dictionary.ImportExport/main/docs/screenshots/dashboard.png",
+      "Caption": "The Import / Export dashboard in the Translation section, with a file ready to analyse"
+    },
+    {
+      "ImageUrl": "https://raw.githubusercontent.com/justin-nevitech/Umbraco.Community.Dictionary.ImportExport/main/docs/screenshots/dry-run.png",
+      "Caption": "A dry run showing every planned change before anything is saved"
+    },
+    {
+      "ImageUrl": "https://raw.githubusercontent.com/justin-nevitech/Umbraco.Community.Dictionary.ImportExport/main/docs/screenshots/applied.png",
+      "Caption": "The results after applying an import"
+    },
+    {
+      "ImageUrl": "https://raw.githubusercontent.com/justin-nevitech/Umbraco.Community.Dictionary.ImportExport/main/docs/screenshots/rejected.png",
+      "Caption": "A file that can't be imported, with every problem and its row"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <!--
+    Umbraco 18 variant (produces the 18.x releases). Owns no sources: compiles the shared files in
+    ..\Umbraco.Community.Dictionary.ImportExport via Dictionary.ImportExport.Shared.props.
+    See docs/BUILDING.md.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <Import Project="..\Umbraco.Community.Dictionary.ImportExport\Dictionary.ImportExport.Shared.props" />
+
+  <ItemGroup>
+    <Compile Include="Composers\**\*.cs" />
+  </ItemGroup>
+
+  <!-- Floor is the lowest release of the major so every 18.x patch is a valid host. Flows into the nuspec. -->
+  <ItemGroup>
+    <PackageReference Include="Umbraco.Cms.Api.Management" Version="[18.0.0, 19.0.0)" />
+  </ItemGroup>
+
+</Project>

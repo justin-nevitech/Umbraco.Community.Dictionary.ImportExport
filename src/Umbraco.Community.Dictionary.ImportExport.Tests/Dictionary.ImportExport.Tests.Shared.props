@@ -1,0 +1,50 @@
+<Project>
+
+  <!--
+    Shared definition for the test projects that run this suite:
+
+      Umbraco.Community.Dictionary.ImportExport.Tests.v17\...v17.csproj  -> against the Umbraco 17 package
+      Umbraco.Community.Dictionary.ImportExport.Tests.v18\...v18.csproj  -> against the Umbraco 18 package
+
+    This directory (Umbraco.Community.Dictionary.ImportExport.Tests) is NOT a project. It is the
+    single home for the test sources, mirroring how Umbraco.Community.Dictionary.ImportExport holds
+    the shared product sources. Every wrapper compiles these same files, so every test runs against
+    every supported Umbraco major.
+
+    Add new test files here; every wrapper picks them up automatically.
+  -->
+
+  <PropertyGroup>
+    <!-- Each wrapper sets its own TargetFramework before importing this file. -->
+    <TargetFramework Condition="'$(TargetFramework)' == ''">net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+
+    <!-- Only the COMPILE globs are replaced: the sources are shared from this directory and the
+         default glob is relative to each wrapper's own folder. -->
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.*" />
+    <PackageReference Include="xunit" Version="2.*" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.*">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Moq" Version="4.*" />
+    <!-- Coverage collector: run dotnet test with collect "XPlat Code Coverage" (see docs/BUILDING.md). -->
+    <PackageReference Include="coverlet.collector" Version="6.*">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <!-- Shared test sources. Each wrapper's own bin/obj are excluded. -->
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)**\*.cs"
+             Exclude="$(MSBuildThisFileDirectory)bin\**\*.cs;$(MSBuildThisFileDirectory)obj\**\*.cs" />
+  </ItemGroup>
+
+</Project>

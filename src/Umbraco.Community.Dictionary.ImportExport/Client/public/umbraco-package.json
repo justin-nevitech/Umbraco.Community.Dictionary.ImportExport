@@ -1,0 +1,14 @@
+{
+  "id": "Umbraco.Community.Dictionary.ImportExport",
+  "name": "Dictionary Import/Export",
+  "version": "0.0.0",
+  "allowTelemetry": true,
+  "extensions": [
+    {
+      "name": "Dictionary Import/Export Bundle",
+      "alias": "Umbraco.Community.Dictionary.ImportExport.Bundle",
+      "type": "bundle",
+      "js": "/App_Plugins/UmbracoCommunityDictionaryImportExport/umbraco-community-dictionary-import-export.js"
+    }
+  ]
+}
