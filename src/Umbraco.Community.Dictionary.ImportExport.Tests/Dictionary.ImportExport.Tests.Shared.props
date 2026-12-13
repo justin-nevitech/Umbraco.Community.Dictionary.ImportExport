@@ -5,6 +5,7 @@
 
       Umbraco.Community.Dictionary.ImportExport.Tests.v17\...v17.csproj  -> against the Umbraco 17 package
       Umbraco.Community.Dictionary.ImportExport.Tests.v18\...v18.csproj  -> against the Umbraco 18 package
+      Umbraco.Community.Dictionary.ImportExport.Tests.v19\...v19.csproj  -> against the Umbraco 19 package
 
     This directory (Umbraco.Community.Dictionary.ImportExport.Tests) is NOT a project. It is the
     single home for the test sources, mirroring how Umbraco.Community.Dictionary.ImportExport holds

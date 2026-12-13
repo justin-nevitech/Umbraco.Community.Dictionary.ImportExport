@@ -35,7 +35,7 @@ Review ALL source files in `src/Umbraco.Community.Dictionary.ImportExport/` (C# 
 
 ## Multi-major support
 - New sources in the shared folder, not a `.vNN` wrapper (except the per-major OpenAPI composer)
-- Range floors 17.0.0 / 18.0.0; no `#if`
+- Range floors 17.0.0 / 18.0.0 / 19.0.0; no `#if`
 - Build every variant: `dotnet build src/Umbraco.Community.Dictionary.ImportExport.slnx`
 
 Report ALL findings with file paths and line numbers. Flag severity as Critical, High, Medium, or Low.

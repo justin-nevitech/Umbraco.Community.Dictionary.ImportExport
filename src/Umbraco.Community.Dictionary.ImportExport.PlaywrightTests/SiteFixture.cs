@@ -27,7 +27,8 @@ namespace Umbraco.Community.Dictionary.ImportExport.PlaywrightTests
         {
             "v17" => "https://localhost:44383",
             "v18" => "https://localhost:44385",
-            _ => throw new InvalidOperationException($"Unknown DICTIONARY_TEST_SITE \"{Site}\". Use v17 or v18."),
+            "v19" => "https://localhost:44386",
+            _ => throw new InvalidOperationException($"Unknown DICTIONARY_TEST_SITE \"{Site}\". Use v17, v18 or v19."),
         };
 
         public string DashboardUrl => $"{BaseUrl}/umbraco/section/translation/dashboard/dictionary-import-export";

@@ -5,6 +5,7 @@ Run `dotnet list <project> package --vulnerable --include-transitive` for each p
 `npm audit` in `src/Umbraco.Community.Dictionary.ImportExport/Client`, and report known CVEs:
 - `src/Umbraco.Community.Dictionary.ImportExport.v17/Umbraco.Community.Dictionary.ImportExport.v17.csproj`
 - `src/Umbraco.Community.Dictionary.ImportExport.v18/Umbraco.Community.Dictionary.ImportExport.v18.csproj`
+- `src/Umbraco.Community.Dictionary.ImportExport.v19/Umbraco.Community.Dictionary.ImportExport.v19.csproj`
 
 Separate the package's own dependencies (CsvHelper) from Umbraco's transitive ones.
 

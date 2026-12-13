@@ -5,6 +5,7 @@
 
       Umbraco.Community.Dictionary.ImportExport.v17\...v17.csproj  -> Umbraco 17 (net10.0)
       Umbraco.Community.Dictionary.ImportExport.v18\...v18.csproj  -> Umbraco 18 (net10.0)
+      Umbraco.Community.Dictionary.ImportExport.v19\...v19.csproj  -> Umbraco 19 (net11.0)
 
     This directory (Umbraco.Community.Dictionary.ImportExport) is NOT a project. It is the single
     home for the shared C# sources and the Vite/Lit client. The wrapper projects compile these
@@ -12,7 +13,7 @@
     range differs. The sources are identical across majors - there are no #if directives.
 
     Add new source files to this directory; every variant picks them up automatically.
-    The client is built once (npm run build in Client) into wwwroot\ here and shipped in both.
+    The client is built once (npm run build in Client) into wwwroot\ here and shipped in every variant.
   -->
 
   <PropertyGroup>

@@ -5,9 +5,15 @@ name: Release Package
 # project to pack is selected from the tag's leading major number:
 #   tag 17.0.0      -> Umbraco.Community.Dictionary.ImportExport.v17  (Umbraco [17,18), net10.0)
 #   tag 18.0.0      -> Umbraco.Community.Dictionary.ImportExport.v18  (Umbraco [18,19), net10.0)
-# Both variants build the same sources and the same back-office client, and publish under one PackageId.
+#   tag 19.0.0      -> Umbraco.Community.Dictionary.ImportExport.v19  (Umbraco [19,20), net11.0)
+# Every variant builds the same sources and the same back-office client, and publishes under one PackageId.
 # Both stable (1.2.3) and prerelease (1.2.3-rc1) tags are supported.
 # The Playwright tests need a running test site and are not part of the release gate.
+#
+# Publishing uses NuGet trusted publishing: NuGet/login exchanges this job's GitHub OIDC token for a
+# short-lived API key (valid for 1 hour), so no long-lived NuGet API key is stored in the repository.
+# Needs the repository secret NUGET_USER (the nuget.org profile name, not the email address) and a
+# Trusted Publishing policy on nuget.org for this repository and workflow file (release.yml).
 
 on:
   push:
@@ -18,6 +24,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write  # GitHub OIDC token for NuGet trusted publishing
 
     steps:
       - name: Checkout repository
@@ -26,7 +35,11 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 10.0.x
+          # 11.0.x (the newest SDK, used for every build) is needed for the 19 variant (net11.0); 10.0.x adds
+          # the net10.0 runtime the 17 and 18 unit tests run on.
+          dotnet-version: |
+            10.0.x
+            11.0.x
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -40,10 +53,10 @@ jobs:
         run: |
           major="${GITHUB_REF_NAME%%.*}"
           case "$major" in
-            17|18)
+            17|18|19)
               path="src/Umbraco.Community.Dictionary.ImportExport.v$major/Umbraco.Community.Dictionary.ImportExport.v$major.csproj"
               tests="src/Umbraco.Community.Dictionary.ImportExport.Tests.v$major/Umbraco.Community.Dictionary.ImportExport.Tests.v$major.csproj" ;;
-            *)  echo "::error::Tag major '$major' has no matching package project (expected 17 or 18)." && exit 1 ;;
+            *)  echo "::error::Tag major '$major' has no matching package project (expected 17, 18 or 19)." && exit 1 ;;
           esac
           echo "major=$major" >> "$GITHUB_OUTPUT"
           echo "path=$path"   >> "$GITHUB_OUTPUT"
@@ -65,5 +78,12 @@ jobs:
       - name: Check the client is in the package
         run: unzip -l ${{github.workspace}}/artifacts/*.nupkg | grep -q "staticwebassets/App_Plugins/UmbracoCommunityDictionaryImportExport/umbraco-package.json"
 
+      # Immediately before the push: the temporary key expires after an hour.
+      - name: NuGet login (OIDC to temporary API key)
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{secrets.NUGET_USER}}
+
       - name: Push to NuGet
-        run: dotnet nuget push "${{github.workspace}}/artifacts/*.nupkg" -k ${{secrets.NUGET_API_KEY}} -s https://api.nuget.org/v3/index.json
+        run: dotnet nuget push "${{github.workspace}}/artifacts/*.nupkg" -k ${{steps.login.outputs.NUGET_API_KEY}} -s https://api.nuget.org/v3/index.json
