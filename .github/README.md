@@ -19,17 +19,18 @@ The package major tracks the Umbraco major, so you install the release line that
 |---|---|---|---|
 | 17.x | .NET 10 | `17.x` | Supported |
 | 18.x | .NET 10 | `18.x` | Supported |
+| 19.x | .NET 11 | `19.x` | Supported |
 
 **Versioning.** This package deliberately does not follow semantic versioning at the major
 level. The major number tracks the **Umbraco major** the release targets, not breaking changes in
-the package itself – so `17.x` and `18.x` are parallel release lines of the same code rather than
+the package itself – so `17.x`, `18.x` and `19.x` are parallel release lines of the same code rather than
 successive rewrites. Within a line, minor and patch keep their usual meaning: minor for new
 functionality, patch for fixes.
 
-> **Pin the major when installing.** Both lines publish under the same package ID, and NuGet
+> **Pin the major when installing.** All lines publish under the same package ID, and NuGet
 > resolves the *latest* version rather than the one matching your Umbraco major – so a bare
-> `dotnet add package` on an Umbraco 17 site pulls the `18.x` package and fails with an
-> `NU1107` version conflict. Specify the major you need (see [Installation](#installation)).
+> `dotnet add package` on an Umbraco 17 or 18 site pulls the `19.x` package and fails to restore
+> (`NU1202`: it needs .NET 11). Specify the major you need (see [Installation](#installation)).
 
 Every release line is built from the same sources – see [BUILDING.md](../docs/BUILDING.md) for how
 the variants are produced.
@@ -45,6 +46,9 @@ dotnet add package Umbraco.Community.Dictionary.ImportExport --version 17.*
 
 # Umbraco 18
 dotnet add package Umbraco.Community.Dictionary.ImportExport --version 18.*
+
+# Umbraco 19
+dotnet add package Umbraco.Community.Dictionary.ImportExport --version 19.*
 ```
 
 No startup configuration is needed: the package registers itself with an Umbraco composer. After

@@ -10,9 +10,12 @@
   </Folder>
   <Project Path="Umbraco.Community.Dictionary.ImportExport.v17/Umbraco.Community.Dictionary.ImportExport.v17.csproj" />
   <Project Path="Umbraco.Community.Dictionary.ImportExport.v18/Umbraco.Community.Dictionary.ImportExport.v18.csproj" />
+  <Project Path="Umbraco.Community.Dictionary.ImportExport.v19/Umbraco.Community.Dictionary.ImportExport.v19.csproj" />
   <Project Path="Umbraco.Community.Dictionary.ImportExport.Tests.v17/Umbraco.Community.Dictionary.ImportExport.Tests.v17.csproj" />
   <Project Path="Umbraco.Community.Dictionary.ImportExport.Tests.v18/Umbraco.Community.Dictionary.ImportExport.Tests.v18.csproj" />
+  <Project Path="Umbraco.Community.Dictionary.ImportExport.Tests.v19/Umbraco.Community.Dictionary.ImportExport.Tests.v19.csproj" />
   <Project Path="Umbraco.Community.Dictionary.ImportExport.PlaywrightTests/Umbraco.Community.Dictionary.ImportExport.PlaywrightTests.csproj" />
   <Project Path="Umbraco.Community.Dictionary.ImportExport.TestSite.v17/Umbraco.Community.Dictionary.ImportExport.TestSite.v17.csproj" />
   <Project Path="Umbraco.Community.Dictionary.ImportExport.TestSite.v18/Umbraco.Community.Dictionary.ImportExport.TestSite.v18.csproj" />
+  <Project Path="Umbraco.Community.Dictionary.ImportExport.TestSite.v19/Umbraco.Community.Dictionary.ImportExport.TestSite.v19.csproj" />
 </Solution>
